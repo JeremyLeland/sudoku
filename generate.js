@@ -89,3 +89,23 @@ gameCanvas.draw = ( ctx ) => {
     }
   }
 }
+
+let cursorCol = 0, cursorRow = 0;
+
+gameCanvas.pointerMove = ( m ) => {
+  cursorCol = Math.max( 0, Math.min( 9 - 1, Math.floor( m.x ) ) );
+  cursorRow = Math.max( 0, Math.min( 9 - 1, Math.floor( m.y ) ) );
+}
+
+document.addEventListener( 'keydown', e => {
+  const num = parseInt( e.key );
+
+  if ( num ) {
+    const avail = availableAt( board, cursorCol, cursorRow );
+
+    if ( avail.includes( num ) ) {
+      board[ cursorCol + cursorRow * 9 ] = num;
+      gameCanvas.redraw();
+    }
+  }
+} );
