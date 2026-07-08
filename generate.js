@@ -1,0 +1,91 @@
+import { GameCanvas } from './GameCanvas.js';
+
+const board = [
+  1, 0, 0, 0, 0, 0, 0, 0, 6,
+  0, 2, 0, 0, 0, 0, 0, 5, 0,
+  0, 0, 3, 0, 0, 0, 4, 0, 0,
+  0, 0, 0, 4, 0, 0, 0, 0, 0,
+  0, 0, 0, 0, 5, 0, 0, 0, 0,
+  0, 0, 0, 0, 0, 6, 0, 0, 0,
+  0, 0, 0, 0, 0, 0, 7, 0, 0,
+  0, 0, 0, 0, 0, 0, 0, 8, 0,
+  0, 0, 0, 0, 0, 0, 0, 0, 9,
+];
+
+function availableAt( board, col, row ) {
+  if ( board[ col + row * 9 ] ) {
+    return [];
+  }
+  else {
+    const numbers = new Set( [ 1, 2, 3, 4, 5, 6, 7, 8, 9 ] );
+
+    for ( let r = 0; r < 9; r ++ ) {
+      numbers.delete( board[ col + r * 9 ] );
+    }
+
+    for ( let c = 0; c < 9; c ++ ) {
+      numbers.delete( board[ c + row * 9 ] );
+    }
+
+    const boxCol = Math.floor( col / 3 ) * 3;
+    const boxRow = Math.floor( row / 3 ) * 3;
+
+    for ( let r = 0; r < 3; r ++ ) {
+      for ( let c = 0; c < 3; c ++ ) {
+        numbers.delete( board[ boxCol + c + ( boxRow + r ) * 9 ] );
+      }
+    }
+
+    return Array.from( numbers );
+  }
+}
+
+availableAt( board, 3, 0 );
+
+const gameCanvas = new GameCanvas();
+gameCanvas.backgroundColor = 'tan';
+gameCanvas.letterbox = false;
+
+gameCanvas.setBounds( 0, 0, 9, 9 );
+
+gameCanvas.draw = ( ctx ) => {
+
+  ctx.strokeStyle = 'black';
+  ctx.lineWidth = 0.01;
+
+  ctx.textBaseline = 'hanging';   // 'middle' doesn't work in firefox
+  ctx.textAlign = 'center';
+
+  for ( let row = 0; row < 9; row ++ ) {
+    for ( let col = 0; col < 9; col ++ ) {
+      ctx.strokeRect( col, row, 1, 1 );
+
+      const index = col + row * 9;
+
+      if ( board[ index ] ) {
+        ctx.font = '1px Arial';
+        ctx.fillStyle = 'black';
+        ctx.fillText( board[ index ], col + 0.5, row + 0.25 );
+      }
+      else {
+        const available = availableAt( board, col, row );
+
+        ctx.font = '0.3px Arial';
+        for ( let num = 0; num < 9; num ++ ) {
+          const r = Math.floor( num / 3 );
+          const c = num % 3;
+
+          ctx.fillStyle = available.includes( num + 1 ) ? 'black' : 'gray';
+          ctx.fillText( num + 1, col + ( c + 0.5 ) / 3, row + ( r + 0.25 ) / 3 );
+        }
+      }
+    }
+  }
+
+  ctx.lineWidth = 0.04;
+  for ( let row = 0; row < 3; row ++ ) {
+    for ( let col = 0; col < 3; col ++ ) {
+      ctx.strokeRect( col * 3, row * 3, 3, 3 );
+    }
+  }
+}
