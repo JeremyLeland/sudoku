@@ -13,6 +13,14 @@
         - as opposed to saving all possible spots and picking one at random?
           - does it matter how we do it?
           - saving all possible would make for easier visual debugging, probably
+  - DONE: Watch puzzle get generated step by step with spacebar
+    - first one was success!
+      - started with some numbers filled in
+      - starting from empty is rougher
+        - but it flags the red spot and stops generating
+  - Colors for numbers to make easier to spot check?
+  - NEXT: Way to undo (which would force us to keep track of moves made)
+    - which we probably need to undo failures anyway)
 
 7/7:
   - Started project

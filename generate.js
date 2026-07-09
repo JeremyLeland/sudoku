@@ -1,15 +1,16 @@
 import { GameCanvas } from './GameCanvas.js';
+import * as Util from './Util.js';
 
 const board = [
-  1, 0, 0, 0, 0, 0, 0, 0, 6,
-  0, 2, 0, 0, 0, 0, 0, 5, 0,
-  0, 0, 3, 0, 0, 0, 4, 0, 0,
-  0, 0, 0, 4, 0, 0, 0, 0, 0,
-  0, 0, 0, 0, 5, 0, 0, 0, 0,
-  0, 0, 0, 0, 0, 6, 0, 0, 0,
-  0, 0, 0, 0, 0, 0, 7, 0, 0,
-  0, 0, 0, 0, 0, 0, 0, 8, 0,
-  0, 0, 0, 0, 0, 0, 0, 0, 9,
+  0, 0, 0, 0, 0, 0, 0, 0, 0,
+  0, 0, 0, 0, 0, 0, 0, 0, 0,
+  0, 0, 0, 0, 0, 0, 0, 0, 0,
+  0, 0, 0, 0, 0, 0, 0, 0, 0,
+  0, 0, 0, 0, 0, 0, 0, 0, 0,
+  0, 0, 0, 0, 0, 0, 0, 0, 0,
+  0, 0, 0, 0, 0, 0, 0, 0, 0,
+  0, 0, 0, 0, 0, 0, 0, 0, 0,
+  0, 0, 0, 0, 0, 0, 0, 0, 0,
 ];
 
 function availableAt( board, col, row ) {
@@ -41,7 +42,7 @@ function availableAt( board, col, row ) {
 }
 
 // Find next grid space to fill in (should have fewest possible spots)
-function getNextMoves() {
+function getNextMoves( board ) {
   let lowestAvail = 9;
   const nextMoves = [];
 
@@ -79,7 +80,7 @@ gameCanvas.setBounds( 0, 0, 9, 9 );
 
 gameCanvas.draw = ( ctx ) => {
 
-  const nextMoves = getNextMoves();
+  const nextMoves = getNextMoves( board );
 
   ctx.strokeStyle = 'black';
   ctx.lineWidth = 0.01;
@@ -139,6 +140,19 @@ gameCanvas.pointerMove = ( m ) => {
 }
 
 document.addEventListener( 'keydown', e => {
+  // Choose a random next move
+  if ( e.key === ' ' ) {
+    const moves = getNextMoves( board );
+    const move = Util.randomFrom( moves );
+    const index = move.col + move.row * 9;
+
+    board[ index ] = Util.randomFrom( move.avail );
+
+    gameCanvas.redraw();
+    return;
+  }
+
+  // Specify a number for grid space (or clear with 0)
   const num = parseInt( e.key );
 
   if ( num === undefined ) {
