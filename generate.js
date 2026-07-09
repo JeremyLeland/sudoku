@@ -14,7 +14,7 @@ const board = [
 
 function availableAt( board, col, row ) {
   if ( board[ col + row * 9 ] ) {
-    return [];
+    return null;
   }
   else {
     const numbers = new Set( [ 1, 2, 3, 4, 5, 6, 7, 8, 9 ] );
@@ -40,7 +40,36 @@ function availableAt( board, col, row ) {
   }
 }
 
-availableAt( board, 3, 0 );
+// Find next grid space to fill in (should have fewest possible spots)
+function getNextMoves() {
+  let lowestAvail = 9;
+  const nextMoves = [];
+
+  for ( let row = 0; row < 9; row ++ ) {
+    for ( let col = 0; col < 9; col ++ ) {
+      const avail = availableAt( board, col, row );
+
+      if ( !avail ) {
+        continue;
+      }
+
+      if ( avail.length < lowestAvail ) {
+        lowestAvail = avail.length;
+        nextMoves.splice( 0 );
+      }
+
+      if ( avail.length == lowestAvail ) {
+        nextMoves.push( {
+          avail: avail,
+          col: col,
+          row: row,
+        } );
+      }
+    }
+  }
+
+  return nextMoves;
+}
 
 const gameCanvas = new GameCanvas();
 gameCanvas.backgroundColor = 'tan';
@@ -49,6 +78,8 @@ gameCanvas.letterbox = false;
 gameCanvas.setBounds( 0, 0, 9, 9 );
 
 gameCanvas.draw = ( ctx ) => {
+
+  const nextMoves = getNextMoves();
 
   ctx.strokeStyle = 'black';
   ctx.lineWidth = 0.01;
@@ -68,7 +99,17 @@ gameCanvas.draw = ( ctx ) => {
         ctx.fillText( board[ index ], col + 0.5, row + 0.25 );
       }
       else {
+        if ( nextMoves.find( e => e.col === col && e.row === row ) ) {
+          ctx.fillStyle = '#fa48';
+          ctx.fillRect( col, row, 1, 1 );
+        }
+
         const available = availableAt( board, col, row );
+
+        if ( available.length === 0 ) {
+          ctx.fillStyle = '#f008';
+          ctx.fillRect( col, row, 1, 1 );
+        }
 
         ctx.font = '0.3px Arial';
         for ( let num = 0; num < 9; num ++ ) {
@@ -100,12 +141,11 @@ gameCanvas.pointerMove = ( m ) => {
 document.addEventListener( 'keydown', e => {
   const num = parseInt( e.key );
 
-  if ( num ) {
-    const avail = availableAt( board, cursorCol, cursorRow );
-
-    if ( avail.includes( num ) ) {
-      board[ cursorCol + cursorRow * 9 ] = num;
-      gameCanvas.redraw();
-    }
+  if ( num === undefined ) {
+    return;
+  }
+  else if ( num === 0 || availableAt( board, cursorCol, cursorRow )?.includes( num ) ) {
+    board[ cursorCol + cursorRow * 9 ] = num;
+    gameCanvas.redraw();
   }
 } );

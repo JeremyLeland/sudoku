@@ -1,0 +1,21 @@
+7/8:
+  - Plan to generate puzzle is to find the grid space with fewest available options and fill in there first
+    - repeat that until we get a valid board or run out of options
+    - if we run out of options, back up and try another way
+      - how do we avoid trying the same thing over and over?
+        - keep track of moves we've already tried?
+        - keep track of boards we've already tried? (can we represent board as a number?)
+          - 9x9=81 board x10 possible values per board? 10^81...that's a lot
+          - so not this way
+    - DONE: Check each grid space to see how many options it has
+      - if it's less than current lowest, set new lowest
+      - otherwise, flip a coin as to whether to use this one or keep old one?
+        - as opposed to saving all possible spots and picking one at random?
+          - does it matter how we do it?
+          - saving all possible would make for easier visual debugging, probably
+
+7/7:
+  - Started project
+  - Goal is to generate a sudoku puzzle suitable for printing
+  - For starters, drawing grid with chosen and available numbers
+    - to help think this out
