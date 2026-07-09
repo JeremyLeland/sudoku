@@ -78,6 +78,9 @@ gameCanvas.letterbox = false;
 
 gameCanvas.setBounds( 0, 0, 9, 9 );
 
+// TODO: More plesant colors on the eyes
+const colors = [ 'red', 'orange', 'yellow', 'green', 'blue', 'purple', 'brown', 'gray', 'black' ];
+
 gameCanvas.draw = ( ctx ) => {
 
   const nextMoves = getNextMoves( board );
@@ -93,11 +96,12 @@ gameCanvas.draw = ( ctx ) => {
       ctx.strokeRect( col, row, 1, 1 );
 
       const index = col + row * 9;
+      const value = board[ index ];
 
-      if ( board[ index ] ) {
+      if ( value > 0 ) {
         ctx.font = '1px Arial';
-        ctx.fillStyle = 'black';
-        ctx.fillText( board[ index ], col + 0.5, row + 0.25 );
+        ctx.fillStyle = colors[ value - 1 ];
+        ctx.fillText( value, col + 0.5, row + 0.25 );
       }
       else {
         if ( nextMoves.find( e => e.col === col && e.row === row ) ) {
