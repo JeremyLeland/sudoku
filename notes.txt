@@ -1,3 +1,34 @@
+7/9:
+  - Current method is generating puzzles by "solving" an empty one
+  - Any merit to going the other direction?
+    - Generate all possible boards and then check if they are valid?
+      - Would be throwing away lots of boards
+      - 10^81 is a lot
+      - What if we generated smaller subset?
+        - All possible rows (1-9), all possible cols, then all possible squares
+        - If a grid is in all 3 sets, it's valid?
+        - How many possible cols? 9 permute 9? To the 9? 362880 ^ 9 = 1.09 x 10^50
+          - Still way too many
+    - Keep focus on generating boards
+  - NEXT: Maybe generate an entire availability board at once, rather than by col/row
+    - Simpler structure (col/row becomes implicit), may be simple enough to generate at once
+    - Do we need to save this after we find best moves?
+      - We use it for drawing
+        - Can get a separate one as part of draw and throw away after
+      - Probably just need to save the best moves for each step
+        - Initial step will be everything, but will be smaller after that
+        - Iterate through possible moves to generate every possible board
+        - Randomly go through them to generate random board
+  - Lots of info on https://en.wikipedia.org/wiki/Mathematics_of_Sudoku when I'm ready
+    - Supposedly 6,670,903,752,021,072,936,960 total boards. Seems like a lot.
+    - Good info on how to handle clues later on
+
+  - I've got a recursive function sort of working
+    - It gets solutions a decent amount of the time
+    - Other times it seems to get stuck, and its hard to tell what's happening
+    - Here's where visually debugging it could be kind of cool
+      - Can I call draw within the function?
+
 7/8:
   - Plan to generate puzzle is to find the grid space with fewest available options and fill in there first
     - repeat that until we get a valid board or run out of options
