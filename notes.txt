@@ -1,3 +1,11 @@
+7/12:
+
+Pure recursion seems really hard to debug
+  - Also hard to pause, step forward/back
+  - Maybe I should manage my own queue?
+    - Array of possible moves in order
+  - This way I could make it more interactive, and more easily bail
+
 7/9:
   - Current method is generating puzzles by "solving" an empty one
   - Any merit to going the other direction?
@@ -26,6 +34,9 @@
   - I've got a recursive function sort of working
     - It gets solutions a decent amount of the time
     - Other times it seems to get stuck, and its hard to tell what's happening
+      - Should we keep track of iterations and bail after 1000 or something?
+        - Seems like it's either quick or forever. 
+        - Maybe it's better to bail if not quick and just start over
     - Here's where visually debugging it could be kind of cool
       - Can I call draw within the function?
 

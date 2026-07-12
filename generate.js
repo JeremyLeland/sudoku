@@ -75,7 +75,15 @@ function getNextMoves( board ) {
   return nextMoves;
 }
 
+let tries = 0;
+
 function doMove( board ) {
+
+  if ( ++tries > 1e5 ) {
+    console.error( `bailing after ${ tries } tries!` );
+    throw Exception;
+  }
+
   const moves = Util.shuffle( getNextMoves( board ) );
 
   if ( moves.length == 0 ) {
@@ -86,7 +94,7 @@ function doMove( board ) {
   for ( let i = 0; i < moves.length; i ++ ) {
     const move = moves[ i ];
 
-    console.log( `trying possible moves at ${ move.col },${ move.row }`);
+    // console.log( `trying possible moves at ${ move.col },${ move.row }`);
 
     const index = move.col + move.row * 9;
     const avail = Util.shuffle( move.avail );   // NOTE: shuffles in place
@@ -95,20 +103,28 @@ function doMove( board ) {
       const number = avail[ j ];
 
       board[ index ] = number;
+
       if ( doMove( board ) ) {
         return true;
       };
+
+      board[ index ] = 0;
     }
 
-    console.log( `clearing ${ move.col },${ move.row } to try another move` );
-    board[ index ] = 0;
+    // console.log( `clearing ${ move.col },${ move.row } to try another move` );
   }
 
-  console.log( 'exhausted all possible moves, going back a level' );
+  // console.log( 'exhausted all possible moves, going back a level' );
   return false;
 }
 
-doMove( board );
+try {
+  doMove( board );
+}
+catch {
+}
+
+console.log( 'tries = ', tries );
 
 const gameCanvas = new GameCanvas();
 gameCanvas.backgroundColor = 'tan';
