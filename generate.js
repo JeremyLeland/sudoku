@@ -91,8 +91,12 @@ function doMove( board ) {
     return !board.includes( 0 );
   }
 
-  for ( let i = 0; i < moves.length; i ++ ) {
-    const move = moves[ i ];
+  // Try just picking one move here when cells are tied
+
+  // for ( let i = 0; i < moves.length; i ++ ) {
+    // const move = moves[ i ];
+
+    const move = Util.randomFrom( moves );
 
     // console.log( `trying possible moves at ${ move.col },${ move.row }`);
 
@@ -112,7 +116,7 @@ function doMove( board ) {
     }
 
     // console.log( `clearing ${ move.col },${ move.row } to try another move` );
-  }
+  // }
 
   // console.log( 'exhausted all possible moves, going back a level' );
   return false;

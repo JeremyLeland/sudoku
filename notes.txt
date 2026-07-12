@@ -6,6 +6,22 @@ Pure recursion seems really hard to debug
     - Array of possible moves in order
   - This way I could make it more interactive, and more easily bail
 
+That didn't make anything easier
+  - throwing an Exception seems like what I really want
+  - Just kill it there
+
+For kicks, asked ChatGPT about my code
+  - It suggested testing just one "move" (grid space) in case of a tie for most constrained
+  - Seems to narrow the search space by quite a bit. I haven't hit any timeouts since I added that
+  - I don't have a great way of quantifying how varied my generated boards are, but I don't really care
+  -   They seem decent just by eyeballing
+  - It also discussed how the generate the rest of the puzzle
+    - Find a solved board (like I already do)
+    - Start blanking out spaces and see how many possible solutions there are
+      - So the generator "solves" its own puzzles to make sure each set of clues has only one solution
+    - There are optimizations that can be introduced for solving (if you know there's only one valid solution)
+  - It gave various performance suggestions, but I don't seem to need any of them at the moment
+
 7/9:
   - Current method is generating puzzles by "solving" an empty one
   - Any merit to going the other direction?
